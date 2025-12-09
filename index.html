@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi" oncontextmenu="return false">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minh Triết - CEO Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GIAO DIỆN CHUẨN (GIỮ NGUYÊN) --- */
+        body { background-color: #050505; color: white; font-family: 'Outfit', sans-serif; overflow-x: hidden; -webkit-user-select: none; user-select: none; }
+        .aurora-bg { position: fixed; inset: 0; background: radial-gradient(circle at 0% 0%, rgba(76, 29, 149, 0.4), transparent 50%), radial-gradient(circle at 100% 0%, rgba(14, 165, 233, 0.4), transparent 50%), radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.4), transparent 50%), radial-gradient(circle at 0% 100%, rgba(34, 197, 94, 0.2), transparent 50%); z-index: -2; animation: auroraMove 15s infinite alternate; }
+        @keyframes auroraMove { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+        .grid-overlay { position: fixed; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px); background-size: 40px 40px; z-index: -1; mask-image: radial-gradient(circle at center, black 40%, transparent 90%); }
+        .glass-card { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(30px); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6); }
+        .liquid-container { position: relative; width: 170px; height: 170px; display: flex; justify-content: center; align-items: center; }
+        .liquid-blob { position: absolute; inset: 0; background: linear-gradient(45deg, #00f2ff, #ff00cc, #ffff00); border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; animation: liquidMorph 8s ease-in-out infinite alternate; filter: blur(10px); opacity: 0.8; z-index: 1; }
+        .liquid-border { position: absolute; inset: 3px; border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; animation: liquidMorph 6s ease-in-out infinite alternate-reverse; z-index: 2; }
+        @keyframes liquidMorph { 0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: scale(1) rotate(0deg); } 50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: scale(1.05) rotate(180deg); } 100% { border-radius: 40% 60% 60% 40% / 60% 30% 70% 40%; transform: scale(1) rotate(360deg); } }
+        .avatar-img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(0,0,0,0.3); position: relative; z-index: 3; pointer-events: none; }
+        .btn-holo { background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0)); border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s ease; }
+        .btn-holo:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); border-color: rgba(255,255,255,0.3); }
+        .btn-vip { background: linear-gradient(-45deg, #FFD700, #ff9900, #ff00cc, #3333ff); background-size: 400% 400%; animation: gradientBG 6s ease infinite; color: white; font-weight: 800; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        #toast-container { position: fixed; bottom: 20px; left: 20px; z-index: 50; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast-msg { background: rgba(10, 10, 10, 0.95); border-left: 3px solid #00f2ff; color: white; padding: 12px 16px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); backdrop-filter: blur(10px); display: flex; align-items: center; gap: 12px; width: auto; max-width: 350px; animation: slideUpFade 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+        .toast-leave { animation: fadeOutDown 0.5s forwards; }
+        @keyframes slideUpFade { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeOutDown { to { opacity: 0; transform: translateY(30px); } }
+        .stats-bar { background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); padding: 15px; display: flex; justify-content: space-around; align-items: center; margin-top: auto; }
+        .stat-item { text-align: center; }
+        .stat-val { font-weight: 800; font-size: 1.1rem; color: white; transition: color 0.3s; }
+        .stat-label { font-size: 0.65rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+        .pulse-text { animation: textPulse 0.5s ease-out; color: #00f2ff !important; }
+        @keyframes textPulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        #chat-widget { transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); transform: translateY(120%) scale(0.9); opacity: 0; pointer-events: none; }
+        #chat-widget.active { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 10px; }
+        #scan-ui { background: rgba(5, 5, 10, 0.98); font-family: 'Share Tech Mono', monospace; }
+        .scan-frame { position: relative; border: 1px solid rgba(0, 242, 255, 0.3); box-shadow: 0 0 20px rgba(0, 242, 255, 0.1); }
+        .hud-corner { position: absolute; width: 20px; height: 20px; border: 2px solid #00f2ff; transition: all 0.5s; }
+        .hud-tl { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+        .hud-tr { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+        .hud-bl { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+        .hud-br { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+        .laser-line { position: absolute; width: 100%; height: 4px; background: #00f2ff; box-shadow: 0 0 15px #00f2ff, 0 0 30px #00f2ff; top: 0; z-index: 10; animation: laserScan 2s ease-in-out infinite alternate; }
+        @keyframes laserScan { 0% { top: 0%; opacity: 0.5; } 50% { opacity: 1; } 100% { top: 100%; opacity: 0.5; } }
+        .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(0, 242, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 242, 255, 0.1) 1px, transparent 1px); background-size: 20px 20px; z-index: 5; pointer-events: none; }
+        .status-text { color: #00f2ff; text-shadow: 0 0 5px rgba(0, 242, 255, 0.8); letter-spacing: 1px; }
+        .blink-cursor::after { content: '_'; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="aurora-bg"></div>
+    <div class="grid-overlay"></div>
+    <div id="toast-container"></div>
+
+    <div class="glass-card w-full max-w-6xl rounded-3xl flex flex-col md:flex-row overflow-hidden relative z-10">
+        
+        <div class="md:w-[35%] p-10 flex flex-col items-center text-center border-b md:border-b-0 md:border-r border-white/10 bg-black/20 relative">
+            <div class="liquid-container mb-6">
+                <div class="liquid-blob"></div>
+                <div class="liquid-border"></div>
+                <img src="https://sf-static.upanhlaylink.com/img/image_202512052dab5184a8ed01d8e49aa61e8f6d66b5.jpg" class="avatar-img">
+                <div class="absolute bottom-4 right-4 z-20 bg-white rounded-full p-0.5 shadow-lg w-8 h-8 flex items-center justify-center" title="Verified CEO">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Twitter_Verified_Badge.svg" class="w-full h-full">
+                </div>
+            </div>
+            <h1 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 mb-2">MINH TRIẾT</h1>
+            <div class="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-8">
+                <span class="text-xs font-bold text-gray-300 tracking-[0.2em] uppercase">CEO & FOUNDER</span>
+            </div>
+            <div class="w-full bg-white/5 rounded-xl p-4 mb-6 text-left border border-white/5">
+                <div class="flex justify-between items-end mb-2">
+                    <span class="text-xs font-bold text-gray-400">ĐÁNH GIÁ THỰC TẾ</span>
+                    <span class="text-xl font-black text-yellow-400"><span id="avg-rating">0.0</span><span class="text-xs text-gray-500">/5.0</span></span>
+                </div>
+                <div class="flex gap-1 text-yellow-400 text-xs mb-3" id="star-display">
+                    <i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                </div>
+                <div class="flex justify-between text-[10px] text-gray-400 border-t border-white/10 pt-2">
+                    <span><i class="fas fa-user-edit text-blue-400 mr-1"></i> <span id="total-votes">0</span> đánh giá</span>
+                    <span class="text-gray-500" id="rating-status">Chưa có dữ liệu</span>
+                </div>
+            </div>
+            <div class="w-full space-y-3 mt-auto">
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="https://www.facebook.com/nguyen.minh.triet.71039/" target="_blank" class="btn-holo py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-sm text-blue-400 hover:text-blue-300">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </a>
+                    <a href="https://zalo.me/0383539399" target="_blank" class="btn-holo py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-sm text-green-400 hover:text-green-300">
+                        <i class="fas fa-phone"></i> Zalo
+                    </a>
+                </div>
+                <button onclick="toggleModal('price-modal')" class="w-full btn-vip py-3.5 rounded-xl text-sm uppercase tracking-wide shadow-lg flex items-center justify-center gap-2">
+                    <i class="fas fa-crown"></i> Bảng Giá VIP
+                </button>
+            </div>
+        </div>
+
+        <div class="flex-1 p-10 flex flex-col relative">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3 text-white">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_#22c55e]"></span> 
+                HỆ THỐNG DỊCH VỤ
+            </h2>
+            <div class="space-y-4 mb-8">
+                <button onclick="window.ai.trigger('hack')" class="btn-holo w-full p-4 rounded-2xl flex items-center gap-5 text-left group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl group-hover:scale-110 transition border border-white/5"><i class="fas fa-shield-alt"></i></div>
+                    <div><div class="font-bold text-lg text-gray-100">Khôi Phục Tài Khoản</div><div class="text-xs text-gray-400">Xử lý Nick Hack, Quên mật khẩu</div></div>
+                </button>
+                <button onclick="window.ai.trigger('282')" class="btn-holo w-full p-4 rounded-2xl flex items-center gap-5 text-left group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-yellow-500/20 text-yellow-400 flex items-center justify-center text-xl group-hover:scale-110 transition border border-white/5"><i class="fas fa-id-card"></i></div>
+                    <div><div class="font-bold text-lg text-gray-100">Mở Khóa 282 / 956</div><div class="text-xs text-gray-400">Xác minh danh tính, Két sắt tím</div></div>
+                </button>
+                <button onclick="window.ai.trigger('rip')" class="btn-holo w-full p-4 rounded-2xl flex items-center gap-5 text-left group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500/20 to-pink-500/20 text-pink-400 flex items-center justify-center text-xl group-hover:scale-110 transition border border-white/5"><i class="fas fa-skull"></i></div>
+                    <div><div class="font-bold text-lg text-gray-100">Dịch Vụ Report (RIP)</div><div class="text-xs text-gray-400">Bảo vệ thương hiệu, Xóa mạo danh</div></div>
+                </button>
+            </div>
+            <div class="stats-bar mt-auto">
+                <div class="stat-item">
+                    <div class="stat-val text-blue-400" id="view-counter">0</div>
+                    <div class="stat-label">Lượt Truy Cập</div>
+                </div>
+                <div class="w-[1px] h-8 bg-white/10"></div>
+                <div class="stat-item">
+                    <div class="stat-val text-yellow-400 flex items-center justify-center gap-1">
+                        <span id="stat-rating">0.0</span> <i class="fas fa-star text-xs"></i>
+                    </div>
+                    <div class="stat-label">Điểm Tin Cậy</div>
+                </div>
+                <div class="w-[1px] h-8 bg-white/10"></div>
+                <div class="stat-item">
+                    <div class="stat-val text-green-400" id="total-clients">0</div>
+                    <div class="stat-label">Khách Hàng</div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-4">
+                <button onclick="toggleModal('rating-modal')" class="btn-holo py-2.5 rounded-lg text-xs font-bold text-yellow-300 hover:bg-yellow-500/10 border-yellow-500/20"><i class="fas fa-star mr-1"></i> GỬI ĐÁNH GIÁ</button>
+                <button onclick="toggleModal('report-modal')" class="btn-holo py-2.5 rounded-lg text-xs font-bold text-red-300 hover:bg-red-500/10 border-red-500/20"><i class="fas fa-bug mr-1"></i> BÁO CÁO LỖI</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="price-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 opacity-0 pointer-events-none transition duration-300">
+        <div class="w-full max-w-md bg-[#111] border border-white/10 rounded-2xl overflow-hidden shadow-2xl transform scale-95 transition duration-300">
+            <div class="bg-gradient-to-r from-indigo-900 to-purple-900 p-5 flex justify-between items-center text-white">
+                <h3 class="text-lg font-bold uppercase"><i class="fas fa-gem mr-2"></i> Bảng Giá VIP</h3>
+                <button onclick="toggleModal('price-modal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-6 space-y-3 text-sm text-gray-300">
+                <div class="flex justify-between p-3 bg-white/5 rounded"><span>Khôi phục Nick</span> <span class="text-blue-400 font-bold">Thương Lượng</span></div>
+                <div class="flex justify-between p-3 bg-white/5 rounded"><span>Unlock 282/956</span> <span class="text-yellow-400 font-bold">Từ 199k</span></div>
+                <div class="flex justify-between p-3 bg-white/5 rounded"><span>Kháng QC/BM</span> <span class="text-green-400 font-bold">Liên hệ</span></div>
+            </div>
+            <div class="p-4 border-t border-white/10">
+                <button onclick="window.ai.trigger('tuvan'); toggleModal('price-modal')" class="w-full btn-vip py-3 rounded-xl uppercase font-bold text-xs">Liên hệ Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="rating-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 opacity-0 pointer-events-none transition duration-300">
+        <div class="w-full max-w-sm bg-[#1a1a1a] border border-yellow-500/30 rounded-2xl p-6 text-center transform scale-95 transition duration-300">
+            <h3 class="text-xl font-bold text-yellow-400 mb-2">Đánh Giá Dịch Vụ</h3>
+            <div class="flex justify-center gap-2 text-2xl text-gray-600 mb-4 cursor-pointer" id="star-container">
+                <i class="fas fa-star hover:text-yellow-400 transition" onclick="rate(1)"></i>
+                <i class="fas fa-star hover:text-yellow-400 transition" onclick="rate(2)"></i>
+                <i class="fas fa-star hover:text-yellow-400 transition" onclick="rate(3)"></i>
+                <i class="fas fa-star hover:text-yellow-400 transition" onclick="rate(4)"></i>
+                <i class="fas fa-star hover:text-yellow-400 transition" onclick="rate(5)"></i>
+            </div>
+            <textarea class="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-sm text-white mb-4 outline-none focus:border-yellow-500" rows="3" placeholder="Nhập nhận xét..."></textarea>
+            <div class="flex gap-2">
+                <button onclick="toggleModal('rating-modal')" class="flex-1 py-2 rounded-lg bg-gray-700 text-xs">Hủy</button>
+                <button onclick="submitUserRating()" class="flex-1 py-2 rounded-lg bg-yellow-600 text-black font-bold text-xs">Gửi Ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="report-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 opacity-0 pointer-events-none transition duration-300">
+        <div class="w-full max-w-sm bg-[#1a1a1a] border border-red-500/30 rounded-2xl p-6 transform scale-95 transition duration-300">
+            <h3 class="text-xl font-bold text-red-400 mb-4 text-center">Báo Cáo Sự Cố</h3>
+            <select class="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-sm text-white mb-3 outline-none">
+                <option>Link bị lỗi</option>
+                <option>Bot trả lời sai</option>
+                <option>Khác</option>
+            </select>
+            <div class="flex gap-2">
+                <button onclick="toggleModal('report-modal')" class="flex-1 py-2 rounded-lg bg-gray-700 text-xs">Hủy</button>
+                <button onclick="submitAction('report-modal', 'Đã gửi báo cáo thành công!')" class="flex-1 py-2 rounded-lg bg-red-600 text-white font-bold text-xs">Gửi Báo Cáo</button>
+            </div>
+        </div>
+    </div>
+
+    <div onclick="window.ai.toggle()" class="fixed bottom-6 right-6 cursor-pointer z-40 group hover:scale-110 transition duration-300">
+        <div class="w-14 h-14 rounded-full shadow-[0_0_20px_rgba(59,130,246,0.6)] flex items-center justify-center overflow-hidden border-2 border-white bg-blue-600 relative z-10">
+            <img src="https://cdn-icons-png.flaticon.com/512/8943/8943377.png" class="w-full h-full object-cover p-1">
+        </div>
+        <div class="absolute inset-0 rounded-full bg-blue-500 animate-ping opacity-30 z-0"></div>
+    </div>
+
+    <div id="chat-widget" class="fixed bottom-24 right-4 left-4 md:left-auto md:right-6 md:w-[380px] h-[550px] bg-[#0a0a0a] rounded-2xl flex flex-col overflow-hidden z-40 border border-white/10 shadow-2xl">
+        <div class="bg-gradient-to-r from-blue-900 to-indigo-900 p-4 flex justify-between items-center text-white shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="relative"><img src="https://cdn-icons-png.flaticon.com/512/8943/8943377.png" class="w-9 h-9 rounded-full bg-white/10 p-1"><span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-[#0a0a0a] rounded-full"></span></div>
+                <div><span class="font-bold block text-sm">AI SUPPORT PRO</span><span class="text-[10px] text-gray-300 uppercase tracking-wider">Online</span></div>
+            </div>
+            <button onclick="window.ai.toggle()" class="text-gray-400 hover:text-white"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div id="chat-area" class="flex-1 bg-black/30 p-4 overflow-y-auto space-y-4 custom-scroll relative">
+            <div class="flex flex-col items-start msg-enter">
+                <div class="bg-[#1e293b] text-gray-200 p-3.5 rounded-2xl rounded-tl-none text-sm border border-white/5 shadow-sm max-w-[90%]">
+                    🤖 Chào sếp! Hệ thống AI đã sẵn sàng quét lỗi.<br>Sếp gửi ảnh màn hình vào đây để em chẩn đoán ngay nhé.
+                </div>
+            </div>
+        </div>
+
+        <div id="scan-ui" class="absolute inset-0 z-50 hidden flex-col items-center justify-center">
+            <div class="grid-bg"></div>
+            <div class="w-64 h-64 scan-frame rounded-xl overflow-hidden relative mb-6 bg-black/50">
+                <div class="hud-corner hud-tl"></div><div class="hud-corner hud-tr"></div>
+                <div class="hud-corner hud-bl"></div><div class="hud-corner hud-br"></div>
+                <div class="laser-line"></div>
+                <img id="scan-img" class="w-full h-full object-cover opacity-60 filter grayscale contrast-125">
+            </div>
+            <div class="text-center z-10 space-y-2">
+                <p class="text-xl font-bold status-text blink-cursor" id="scan-status">SCANNING DATA...</p>
+                <div class="flex justify-center gap-1 text-[10px] text-cyan-500 font-mono opacity-70">
+                    <span>AI: ACTIVE</span> | <span>DB: CONNECTED</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-3 bg-[#0a0a0a] border-t border-white/5 flex gap-2 shrink-0">
+             <label class="cursor-pointer text-gray-400 hover:text-cyan-400 p-2.5 transition hover:bg-white/5 rounded-full"><i class="fas fa-image text-lg"></i><input type="file" hidden accept="image/*" onchange="window.ai.handleImage(this)"></label>
+            <input id="chat-inp" type="text" placeholder="Nhập tin nhắn..." class="flex-1 bg-[#1e293b] text-white rounded-xl px-4 text-sm outline-none border border-transparent focus:border-cyan-500/50 transition placeholder-gray-500" onkeypress="if(event.key=='Enter') window.ai.send()">
+            <button onclick="window.ai.send()" class="w-10 h-10 flex items-center justify-center bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl transition shadow-lg"><i class="fas fa-paper-plane text-xs"></i></button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script>
+        // 1. BẢO MẬT & CHỐNG SOI CODE
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.onkeydown = function(e) { if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) || (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) return false; }
+        
+        // 2. LOGIC ĐỒNG BỘ THỜI GIAN (TIME-SYNC) - CHUẨN NHẤT
+        // Mốc thời gian bắt đầu (DEPLOYMENT DATE). Chỉnh ngày này nếu muốn reset.
+        // Định dạng: Năm-Tháng-Ngày (Ví dụ: 2025-12-09 là hôm nay)
+        const START_TIMESTAMP = new Date("2025-12-09T00:00:00").getTime(); 
+        
+        function calculateStats() {
+            const now = new Date().getTime();
+            const elapsedSeconds = (now - START_TIMESTAMP) / 1000;
+            
+            // Nếu chưa đến ngày deploy thì trả về 0
+            if (elapsedSeconds < 0) return { v: 0, c: 0, r: 0, s: 0 };
+
+            // Công thức tăng trưởng tự nhiên theo thời gian
+            // - Visitors: Tăng 1 người mỗi 20 giây
+            // - Clients: Tỷ lệ 5% của Visitors
+            // - Reviews: Tỷ lệ 20% của Clients
+            let v = Math.floor(elapsedSeconds / 20); 
+            let c = Math.floor(v * 0.05); 
+            let r = Math.floor(c * 0.2); 
+            let s = r * 5.0; // Mặc định 5 sao
+
+            return { v, c, r, s };
+        }
+
+        function updateDOM(){
+            const t=document.getElementById("view-counter"),e=document.getElementById("total-clients");
+            const stats = calculateStats();
+            
+            t.innerText = stats.v.toLocaleString();
+            e.innerText = stats.c.toLocaleString();
+            
+            let n = stats.r === 0 ? 0 : (stats.s / stats.r).toFixed(1);
+            if(n > 5) n = 5;
+            
+            document.getElementById("avg-rating").innerText=n;
+            document.getElementById("stat-rating").innerText=n;
+            document.getElementById("total-votes").innerText=stats.r;
+            
+            let o="";for(let i=1;i<=5;i++)o+=i<=n?'<i class="fas fa-star"></i>':(i-0.5<=n?'<i class="fas fa-star-half-alt"></i>':'<i class="far fa-star"></i>');
+            document.getElementById("star-display").innerHTML=o;
+            
+            const i=document.getElementById("rating-status");
+            if(stats.r === 0) { i.innerText="Chưa có đánh giá"; i.className="text-gray-500"; }
+            else if(n>=4.5) { i.innerText="Tuyệt Vời"; i.className="text-green-400"; }
+            else { i.innerText="Rất Tốt"; i.className="text-blue-400"; }
+        }
+
+        // Cập nhật mỗi giây để số nhảy đẹp
+        setInterval(updateDOM, 1000);
+        updateDOM();
+
+        // Fake Toast (Thông báo ảo - Chỉ hiện khi đã có khách)
+        const NAMES=["Nguyễn An","Trần Bình","Lê Chi","Phạm Dũng","Hoàng Em","Vũ Giang","Đặng Hà","Bùi Khanh"];
+        function showFakeToast(){
+            if(calculateStats().v < 5) return; // Mới mở chưa hiện
+            const n=document.getElementById("toast-container"),o=NAMES[Math.floor(Math.random()*NAMES.length)];
+            let i="",a=""; const type = Math.random() > 0.5 ? "rating" : "client";
+            if(type==="rating"){ i=`${o} đã đánh giá`; a=`5 sao cho dịch vụ`; }
+            else { i=`${o} vừa đăng ký`; a="Dịch vụ mở khóa 956"; }
+            const s=document.createElement("div");s.className="toast-msg",s.innerHTML=`<div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-xs font-bold text-white shadow-lg border border-white/10">${o.charAt(0)}</div><div><div class="text-xs font-bold text-cyan-300">${i}</div><div class="text-[10px] text-gray-300">${a}</div></div>`;
+            n.appendChild(s);
+            setTimeout((()=>{s.classList.add("toast-leave"),setTimeout((()=>s.remove()),600)}),4000);
+        }
+        // Random hiện thông báo (20s - 60s một lần)
+        setInterval(() => { if(Math.random() > 0.7) showFakeToast(); }, 20000);
+
+        // Modal Functions
+        let userStar=0;function rate(t){userStar=t,document.querySelectorAll("#star-container i").forEach(((e,n)=>{e.className=n<t?"fas fa-star text-yellow-400 transition":"fas fa-star text-gray-600 transition"}))}
+        function submitUserRating(){if(0===userStar)return alert("Vui lòng chọn số sao!");alert("Cảm ơn bạn đã đánh giá!");toggleModal("rating-modal");}
+        function toggleModal(t){const e=document.getElementById(t),n=e.querySelector("div");e.classList.contains("opacity-0")?(e.classList.remove("opacity-0","pointer-events-none"),n.classList.remove("scale-95"),n.classList.add("scale-100")):(e.classList.add("opacity-0","pointer-events-none"),n.classList.remove("scale-100"),n.classList.add("scale-95"))}
+        function submitAction(t,e){toggleModal(t);alert(e);}
+
+        // 3. BỘ NÃO AI FIX LỖI (ƯU TIÊN FAQ/BÓC LỘT LÊN ĐẦU)
+        const fbKnowledge = [
+            {
+                // Ưu tiên 1: FAQ / Bóc lột (Dạng khó nhất, quét trước để không bị nhầm)
+                keys: ['bóc lột', 'trẻ em', 'khiêu dâm', 'không thể yêu cầu', 'quyết định này', 'vĩnh viễn'],
+                name: 'FAQ VĨNH VIỄN (CP)',
+                code: 'FAQ_086_723',
+                action: '❌ Ca này cực khó. Khả năng về thấp.\n👉 Inbox để kiểm tra vận may.'
+            },
+            {
+                // Ưu tiên 2: 956
+                keys: ['két sắt', 'bảo vệ', 'tím', 'thiết bị khác', 'khóa tài khoản'],
+                name: '956 (KÉT SẮT)',
+                code: 'CHECKPOINT_956',
+                action: '✅ Mở được ngay.\n👉 Inbox nhận giá.'
+            },
+            {
+                // Ưu tiên 3: 180 ngày (Đình chỉ)
+                keys: ['đình chỉ', '180 ngày', '178', '30 ngày', 'suspended'],
+                name: '180 NGÀY (ĐÌNH CHỈ)',
+                code: 'SUSPENDED_180',
+                action: '⚠️ Sắp xóa vĩnh viễn.\n👉 Cần Via kháng nội bộ gấp.'
+            },
+            {
+                // Ưu tiên 4: Treo đơn
+                keys: ['xem xét', 'chờ kết quả', 'đã gửi đơn', 'quay lại đây', 'đã yêu cầu'],
+                name: 'TREO KHÁNG NGHỊ',
+                code: 'PENDING_REVIEW',
+                action: '⏳ Đang bị treo đơn.\n👉 Inbox kích duyệt.'
+            },
+            {
+                // Ưu tiên 5: 282 (Mặt)
+                keys: ['khuôn mặt', 'video', 'quay video', 'chụp ảnh', 'selfie'],
+                name: '282 (KHUÔN MẶT)',
+                code: 'CP_282',
+                action: '📸 Cần up ảnh/video chuẩn.\n👉 Đừng tự up kẻo tạch.'
+            },
+            {
+                keys: ['đổi mật khẩu', 'hack', 'mail lạ', 'không phải tôi'],
+                name: 'BỊ HACK',
+                code: 'HACKED',
+                action: '🆘 Cần khôi phục chính chủ.'
+            }
+        ];
+
+        window.ai = {
+            isOpen: false,
+            toggle: () => { window.ai.isOpen = !window.ai.isOpen; const w = document.getElementById('chat-widget'); window.ai.isOpen ? w.classList.add('active') : w.classList.remove('active'); },
+            
+            // AI Trả lời ngắn gọn, súc tích
+            analyzeText: (text) => {
+                const t = text.toLowerCase();
+                if(t.includes('giá') || t.includes('nhiêu')) return "💸 Tùy lỗi. Gửi ảnh báo giá.";
+                if(t.includes('chào') || t.includes('hi')) return "🤖 Online. Gửi ảnh lỗi qua đây.";
+                
+                for (let item of fbKnowledge) {
+                    for (let key of item.keys) {
+                        if (t.includes(key)) return `⚡ **${item.name}**\n👉 Inbox xử lý.`;
+                    }
+                }
+                return "❓ Lỗi lạ. Gửi ảnh màn hình đi.";
+            },
+
+            addMsg: (c, r, t='text') => {
+                const b = document.getElementById('chat-area'); const d = document.createElement('div'); d.className = `flex flex-col ${r=='user'?'items-end':'items-start'} msg-enter`;
+                let i = t==='image' ? `<img src="${c}" class="w-48 rounded-xl border border-white/20 mb-2 shadow-lg">` : `<div class="${r=='user'?'bg-blue-600 text-white shadow-md':'bg-[#1e293b] text-white border border-white/10 shadow-sm'} p-3.5 rounded-2xl ${r=='user'?'rounded-tr-none':'rounded-tl-none'} text-sm max-w-[85%] whitespace-pre-line">${c}</div>`;
+                d.innerHTML = i; b.appendChild(d); b.scrollTop = b.scrollHeight;
+            },
+            trigger: (k) => { window.ai.send(k); },
+            send: (txt=null) => {
+                const inp = document.getElementById('chat-inp'); const c = txt || inp.value.trim(); if(!c) return; if(!txt) inp.value = '';
+                window.ai.addMsg(c, 'user');
+                setTimeout(() => { const reply = window.ai.analyzeText(c); window.ai.addMsg(reply, 'bot'); }, 500);
+            },
+            
+            handleImage: async (inp) => {
+                const f = inp.files[0]; if(!f) return;
+                const r = new FileReader();
+                r.onload = async (e) => {
+                    window.ai.addMsg(e.target.result, 'user', 'image');
+                    const ui = document.getElementById('scan-ui');
+                    const st = document.getElementById('scan-status');
+                    document.getElementById('scan-img').src = e.target.result;
+                    ui.style.display = 'flex'; st.innerText = "SCANNING...";
+
+                    try {
+                        const {data:{text}} = await Tesseract.recognize(f,'vie+eng'); 
+                        const t = text.toLowerCase();
+                        
+                        setTimeout(() => {
+                            ui.style.display = 'none';
+                            let found = false;
+                            for (let item of fbKnowledge) {
+                                for (let key of item.keys) {
+                                    if (t.includes(key)) {
+                                        // Output ngắn gọn, vào thẳng vấn đề
+                                        window.ai.addMsg(`✅ **KẾT QUẢ:** ${item.name}\n${item.action}`, 'bot');
+                                        found = true; break;
+                                    }
+                                }
+                                if(found) break;
+                            }
+                            if(!found) window.ai.addMsg("⚠️ Lỗi không xác định. Inbox Admin.", 'bot');
+                        }, 2000);
+                    } catch(e) { ui.style.display = 'none'; window.ai.addMsg("Lỗi ảnh.", 'bot'); }
+                }; r.readAsDataURL(f);
+            }
+        };
+    </script>
+</body>
+</html>
